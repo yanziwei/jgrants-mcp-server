@@ -1,6 +1,6 @@
 {
   "name": "@ishidad2/jgrants-mcp-server",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Jグランツ MCP Server - TypeScript implementation",
   "main": "dist/index.js",
   "bin": {
@@ -14,7 +14,7 @@
     "NOTICE"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node -e \"const fs=require('fs'),f='dist/index.js',c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!/usr/bin/env node'))fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c);try{fs.chmodSync(f,0o755)}catch(e){}\"",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
     "test": "vitest run",

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/).
 
 ---
 
+## [2.0.1] - 2026-06-03
+
+### Fixed
+- `dist/index.js` に shebang (`#!/usr/bin/env node`) を追加し、npx 経由での実行時にシェルスクリプトとして誤解釈されるバグを修正
+
+---
+
 ## [2.0.0] - 2025-06-02
 
 元リポジトリ [jgrants-mcp-server](https://github.com/digital-go-jp/jgrants-mcp-server)
