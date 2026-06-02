@@ -1,0 +1,39 @@
+NOTICE
+
+================================================================================
+本プロジェクトについて / About This Project
+================================================================================
+
+本実装は以下のリポジトリを元に改変した非公式の派生実装です。
+This is an unofficial derivative implementation based on the following repository.
+
+  元リポジトリ / Original Repository:
+    jgrants-mcp-server
+    Copyright (c) 2025 Digital Agency, Government of Japan
+    https://github.com/digital-go-jp/jgrants-mcp-server
+    Licensed under the MIT License
+
+================================================================================
+改変内容 / Modifications
+================================================================================
+
+元リポジトリからの主な変更点:
+
+  - Python 実装から TypeScript 実装へ全面移植
+  - FastMCP フレームワーク（TypeScript 版）の採用
+  - アーキテクチャの変更（ツール・プロンプト・リソースの分離）
+  - MCP transport を HTTP (httpStream) から stdio へ変更
+  - npm パッケージ化（npx による実行対応）
+  - PDF / DOCX / XLSX のネイティブ変換機能の追加
+  - PPTX / ZIP 変換用 Python フォールバックスクリプトの追加
+
+================================================================================
+免責事項 / Disclaimer
+================================================================================
+
+本実装は非公式の改変版です。
+Digital Agency, Government of Japan との提携・認証・保証を示すものではありません。
+
+This is an unofficial modified version.
+It does not represent any affiliation with, endorsement by, or warranty from
+Digital Agency, Government of Japan.

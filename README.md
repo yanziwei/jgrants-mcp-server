@@ -7,6 +7,13 @@
 
 デジタル庁が運用する補助金電子申請システム「**Jグランツ**」の公開APIをModel Context Protocol（MCP）サーバーとして実装。FastMCPフレームワーク（TypeScript）を使用し、LLMから自然言語で補助金検索・詳細取得が可能です。
 
+## 本プロジェクトについて
+
+本プロジェクトは [Digital Agency, Government of Japan](https://github.com/digital-go-jp) が MIT License で公開する [jgrants-mcp-server](https://github.com/digital-go-jp/jgrants-mcp-server) を元に TypeScript 化・改変した**非公式実装**です。
+
+- デジタル庁との提携・認証・公式保証を示すものではありません
+- 元リポジトリのライセンス（MIT License）を継承します
+- 改変内容の詳細は [NOTICE](./NOTICE) および [CHANGELOG](./CHANGELOG.md) を参照してください
 
 ## 特徴
 
@@ -30,9 +37,58 @@
 ### 前提条件
 
 - Node.js 18以上
-- npm
 
-### 環境セットアップ
+### Claude Desktop との連携
+
+ビルド不要で、設定ファイルに以下を追記するだけで利用できます。
+
+**Claude Desktop 設定ファイルを編集**:
+
+**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+**Linux**: `~/.config/Claude/claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "jgrants": {
+      "command": "npx",
+      "args": ["-y", "@ishidad2/jgrants-mcp-server"]
+    }
+  }
+}
+```
+
+**Claude Desktop を再起動**すれば、補助金検索ツールが利用可能になります。
+
+### 環境変数（オプション）
+
+必要に応じて以下の環境変数を設定できます：
+
+| 環境変数 | デフォルト値 | 説明 |
+|---------|------------|------|
+| `JGRANTS_FILES_DIR` | `./tmp` | 添付ファイル保存ディレクトリ |
+| `API_BASE_URL` | `https://api.jgrants-portal.go.jp/exp/v1/public` | JグランツAPIエンドポイント |
+
+環境変数を設定する場合は `env` フィールドを追加します：
+
+```json
+{
+  "mcpServers": {
+    "jgrants": {
+      "command": "npx",
+      "args": ["-y", "@ishidad2/jgrants-mcp-server"],
+      "env": {
+        "JGRANTS_FILES_DIR": "/tmp/jgrants_files"
+      }
+    }
+  }
+}
+```
+
+## ローカル開発・開発者向け
+
+リポジトリをクローンしてローカルで実行する場合：
 
 ```bash
 # リポジトリのクローン
@@ -44,30 +100,9 @@ npm install
 
 # TypeScript のビルド
 npm run build
-```
 
-### 環境変数（オプション）
-
-必要に応じて以下の環境変数を設定できます：
-
-| 環境変数 | デフォルト値 | 説明 |
-|---------|------------|------|
-| `JGRANTS_FILES_DIR` | `./tmp` | 添付ファイル保存ディレクトリ |
-| `API_BASE_URL` | `https://api.jgrants-portal.go.jp/exp/v1/public` | JグランツAPIエンドポイント |
-
-設定例：
-```bash
-export JGRANTS_FILES_DIR=/tmp/jgrants_files
-```
-
-## サーバー起動
-
-```bash
-# HTTPサーバーを起動（デフォルト: localhost:8000）
+# 起動（stdio モード）
 npm start
-
-# ポートを指定
-node dist/index.js --port 8080
 ```
 
 ### 開発モード（ビルド不要）
@@ -76,77 +111,31 @@ node dist/index.js --port 8080
 npm run dev
 ```
 
-サーバー起動後、以下のエンドポイントが利用可能になります：
-- **MCP エンドポイント**: `http://localhost:8000/mcp` もしくは `http://127.0.0.1:8000/mcp`
-- **トランスポート**: Streamable-HTTP
-
-## Claude Desktop との連携
-
-Claude Desktop は stdio 接続のみサポートするため、FastMCP CLIをHTTPプロキシとして使用します。
-この方法はResources、Prompts、Toolsのすべての機能をサポートします。
-
-1. **MCP Server を起動**:
-   ```bash
-   npm start
-   ```
-
-2. **Claude Desktop 設定ファイルを編集**:
-
-   **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-   **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
-   **Linux**: `~/.config/Claude/claude_desktop_config.json`
-
-   ```json
-   {
-     "mcpServers": {
-       "jgrants": {
-         "command": "uvx",
-         "args": [
-           "fastmcp",
-           "run",
-           "http://localhost:8000/mcp"
-         ]
-       }
-     }
-   }
-   ```
-
-   **備考**:
-   - localhostでうまくいかない場合は 127.0.0.1 でお試しください
-   - `uvx`は`uv`のコマンドラインツール実行機能です（`pip install uv`でインストール）
-
-3. **Claude Desktop を再起動**
-
 ## Roo-Code との連携
 
-[Roo-Code](https://roocode.com/) は VS Code 拡張機能で、Streamable-HTTP 経由での MCP サーバー接続をサポートしています。
+[Roo-Code](https://roocode.com/) は VS Code 拡張機能で、MCP サーバー接続をサポートしています。
 
-1. **MCP Server を起動**:
-   ```bash
-   npm start
-   ```
+**Roo-Code の MCP 設定ファイルを編集**:
 
-2. **Roo-Code の MCP 設定ファイルを編集**:
+```json
+{
+  "mcpServers": {
+    "jgrants": {
+      "command": "npx",
+      "args": ["-y", "@ishidad2/jgrants-mcp-server"],
+      "alwaysAllow": [
+        "search_subsidies",
+        "get_subsidy_detail",
+        "get_subsidy_overview",
+        "get_file_content",
+        "ping"
+      ]
+    }
+  }
+}
+```
 
-   ```json
-   {
-     "mcpServers": {
-       "jgrants": {
-         "type": "streamable-http",
-         "url": "http://127.0.0.1:8000/mcp",
-         "alwaysAllow": [
-           "search_subsidies",
-           "get_subsidy_detail",
-           "get_subsidy_overview",
-           "get_file_content",
-           "ping"
-         ]
-       }
-     }
-   }
-   ```
-
-3. **VS Code を再起動**
+**VS Code を再起動**すれば利用可能になります。
 
 ## Prompts と Resources
 
@@ -216,11 +205,11 @@ MCPサーバーは、LLMが効果的にツールを使用できるよう、プ�
 npm test
 ```
 
-### 統合テスト（サーバー起動が必要）
+### 統合テスト
 
 ```bash
-# サーバーを起動
-npm start &
+# サーバーを起動（バックグラウンド）
+npm run dev &
 
 # 統合テストを実行
 npx tsx tests/test_server.ts

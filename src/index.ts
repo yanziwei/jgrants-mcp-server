@@ -28,29 +28,6 @@ registerPrompts(server);
 // Resources 登録
 registerResources(server);
 
-// CLI引数パース
-function parseArgs(): { host: string; port: number } {
-  const args = process.argv.slice(2);
-  let host = "127.0.0.1";
-  let port = 8000;
+console.error("jGrants MCP Server starting (stdio mode)");
 
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] === "--host" && args[i + 1]) {
-      host = args[i + 1];
-      i++;
-    } else if (args[i] === "--port" && args[i + 1]) {
-      port = parseInt(args[i + 1], 10);
-      i++;
-    }
-  }
-  return { host, port };
-}
-
-const { host, port } = parseArgs();
-
-console.info(`jGrants MCP Server starting on http://${host}:${port}/mcp`);
-
-server.start({
-  transportType: "httpStream",
-  httpStream: { endpoint: "/mcp", host, port },
-});
+server.start({ transportType: "stdio" });
