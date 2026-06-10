@@ -2,6 +2,15 @@
   "name": "@ishidad2/jgrants-mcp-server",
   "version": "2.0.1",
   "description": "Jグランツ MCP Server - TypeScript implementation",
+  "license": "MIT",
+  "homepage": "https://github.com/ishidad2/jgrants-mcp-server#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ishidad2/jgrants-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ishidad2/jgrants-mcp-server/issues"
+  },
   "main": "dist/index.js",
   "bin": {
     "jgrants-mcp-server": "dist/index.js"
